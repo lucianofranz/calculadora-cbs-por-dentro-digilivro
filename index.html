@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora CBS e IBS por dentro – Editora Digilivro</title>
-<meta name="description" content="Calcule o novo preço do plano de internet que repassa a CBS e o IBS por dentro e mantém o valor que o provedor recebe hoje (2027).">
+<meta name="description" content="Calcule o novo preço do plano de internet com a CBS e o IBS por dentro: item imune fixo e só o tributo novo repassado ao cliente (2027).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2343B14B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3E%25%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -147,7 +147,7 @@
       <span class="tag">Reforma Tributária · 2027</span>
     </div>
     <h1>Calculadora <span>CBS e IBS</span> por dentro – Plano de internet</h1>
-    <p>Informe o preço atual do plano e as premissas. O site calcula na hora o novo preço que repassa a CBS e o IBS ao cliente e mantém o valor que a empresa recebe hoje.</p>
+    <p>Informe o preço atual do plano e as premissas. O site calcula na hora o novo preço: o item imune e o item SCM ficam iguais aos de hoje, e só a CBS e o IBS entram por cima para o cliente.</p>
   </div>
 </header>
 
@@ -159,14 +159,14 @@
       <p class="sub">Os campos em amarelo podem ser editados.</p>
 
       <div class="field">
-        <label for="preco">Preço atual do plano (valor a manter)</label>
+        <label for="preco">Preço atual do plano</label>
         <div class="inp money"><span class="pre">R$</span><input id="preco" inputmode="decimal" value="100,00"></div>
         <span class="hint" id="preco-hint">Qualquer valor entre R$ 69 e R$ 199.</span>
       </div>
       <div class="field">
         <label for="imune">% imune (sem CBS/IBS)</label>
         <div class="inp"><input id="imune" inputmode="decimal" value="10"><span class="suf">%</span></div>
-        <span class="hint">Padrão 10% imune / 90% SCM. Use 0% para SCM puro.</span>
+        <span class="hint">Parte do preço atual que é imune. Fica fixa. Padrão 10%; use 0% para SCM puro.</span>
       </div>
       <div class="field">
         <label for="cbs">Alíquota CBS 2027</label>
@@ -208,12 +208,12 @@
         <div class="big scm">
           <div class="lbl">Valor do item SCM na nota</div>
           <div class="val" id="o-scm">R$ 0,00</div>
-          <div class="note">Base da CBS e do IBS</div>
+          <div class="note">Fixo · base da CBS e do IBS</div>
         </div>
         <div class="big imune">
           <div class="lbl">Valor do item imune na nota</div>
           <div class="val" id="o-imune">R$ 0,00</div>
-          <div class="note">Sem CBS e IBS</div>
+          <div class="note">Fixo: não muda com a CBS</div>
         </div>
       </div>
 
@@ -224,17 +224,17 @@
             <ul class="rows">
               <li><span>% SCM (tributável)</span><span id="o-pscm"></span></li>
               <li><span>Alíquota efetiva de CBS</span><span id="o-efet"></span></li>
-              <li><span>Peso do tributo sobre o novo preço</span><span id="o-peso"></span></li>
+              <li><span>CBS (alíquota efetiva, só SCM)</span><span id="o-cbs"></span></li>
+              <li><span>IBS (só SCM)</span><span id="o-ibs"></span></li>
               <li class="strong"><span>Novo preço do plano</span><span id="o-novo"></span></li>
               <li><span>Reajuste em R$</span><span id="o-reaj"></span></li>
               <li><span>Reajuste em %</span><span id="o-reajp"></span></li>
             </ul>
             <h3 style="margin-top:18px">Nota fiscal</h3>
             <ul class="rows">
-              <li><span>Parte SCM com CBS/IBS</span><span id="o-scmbruto"></span></li>
-              <li><span>Parte imune</span><span id="o-imune2"></span></li>
-              <li><span>CBS (alíquota efetiva, só SCM)</span><span id="o-cbs"></span></li>
-              <li><span>IBS (só SCM)</span><span id="o-ibs"></span></li>
+              <li><span>Item SCM (fixo)</span><span id="o-scm2"></span></li>
+              <li><span>Item imune (fixo)</span><span id="o-imune2"></span></li>
+              <li><span>CBS + IBS</span><span id="o-cbsibs"></span></li>
               <li class="strong"><span>Total da nota</span><span id="o-total"></span></li>
               <li><span>Conferência</span><span id="o-conf"></span></li>
             </ul>
@@ -252,7 +252,7 @@
             </ul>
             <h3 style="margin-top:18px">Conferência: o valor foi mantido?</h3>
             <ul class="rows">
-              <li><span>Preço atual (valor a manter)</span><span id="o-atual"></span></li>
+              <li><span>Preço atual</span><span id="o-atual"></span></li>
               <li><span>Líquido 2027 (com o novo preço)</span><span id="o-liq2"></span></li>
               <li><span>Diferença</span><span id="o-dif"></span></li>
             </ul>
@@ -274,7 +274,7 @@
       <table>
         <thead>
           <tr>
-            <th>Preço atual</th><th>Novo preço</th><th>Reajuste R$</th><th>Reajuste %</th><th>Item imune</th><th>Item SCM</th>
+            <th>Preço atual</th><th>Novo preço</th><th>Reajuste R$</th><th>Reajuste %</th><th>Item imune (fixo)</th><th>Item SCM (fixo)</th>
             <th>CBS (alíq. efetiva)</th><th>IBS</th><th>Crédito CBS</th><th>Total a recolher</th><th>Líquido empresa</th>
           </tr>
         </thead>
@@ -292,7 +292,7 @@
   </div>
 
   <footer>
-    <p><strong>Premissas:</strong> em 2027 não há PIS/Cofins. O preço atual é o valor que a empresa quer manter, e o novo preço acrescenta por dentro a CBS (pela alíquota efetiva: alíquota × (1 − % de crédito)) e o IBS sobre a parte SCM. A divisão imune/SCM é feita sobre o novo preço. Não inclui ICMS. Não vale para empresa do Simples que recolhe a CBS dentro do DAS.</p>
+    <p><strong>Premissas:</strong> em 2027 não há PIS/Cofins. O item imune fica fixo (preço atual × % imune) e o item SCM fica com o valor de hoje. A CBS, pela alíquota efetiva (alíquota × (1 − % de crédito)), e o IBS entram por cima, só sobre o item SCM. Não inclui ICMS. Não vale para empresa do Simples que recolhe a CBS dentro do DAS.</p>
     <p>Simulação de apoio. Confirme o enquadramento com sua contabilidade.</p>
     <p>© <span id="ano">2027</span> Editora Digilivro</p>
   </footer>
@@ -333,30 +333,23 @@
   }
 
   // Mesmas contas da planilha "Calculadora CBS por dentro"
+  // Item imune e item SCM ficam fixos; a CBS (alíquota efetiva) e o IBS entram por cima do item SCM.
   function calc(P, p) {
     var pscm = 1 - p.imune;
     var efet = p.cbs * (1 - p.credito);
-    var fator = 1 + efet + p.ibs;
-    var peso = pscm * (efet + p.ibs) / fator;
-    function liqDe(N) {
-      var b = r2(N * pscm);
-      return N - r2(b / fator * efet) - r2(b / fator * p.ibs);
-    }
-    var calcd = ru2(P / (1 - peso));
-    var novo = r2(calcd + (r2(liqDe(calcd) - P) < 0 ? 0.01 : 0));
-    var scmBruto = r2(novo * pscm);
-    var imune = r2(novo - scmBruto);
-    var cbs = r2(scmBruto / fator * efet);
-    var ibs = r2(scmBruto / fator * p.ibs);
-    var scm = r2(scmBruto - cbs - ibs);
+    var imune = r2(P * p.imune);
+    var scm = r2(P - imune);
+    var cbs = r2(scm * efet);
+    var ibs = r2(scm * p.ibs);
+    var novo = r2(P + cbs + ibs);
     var cheia = r2(scm * p.cbs);
     var cred = r2(cheia - cbs);
     var trib = r2(cbs + ibs);
     var liq = r2(novo - trib);
     return {
-      pscm: pscm, efet: efet, fator: fator, peso: peso, novo: novo,
+      pscm: pscm, efet: efet, novo: novo,
       reaj: r2(novo - P), reajP: P ? novo / P - 1 : 0,
-      scmBruto: scmBruto, imune: imune, cbs: cbs, ibs: ibs, scm: scm,
+      imune: imune, cbs: cbs, ibs: ibs, scm: scm,
       total: r2(scm + imune + cbs + ibs), cheia: cheia, cred: cred, trib: trib, liq: liq,
       carga: novo ? cbs / novo : 0, dif: r2(liq - P)
     };
@@ -386,11 +379,11 @@
 
     $("o-pscm").textContent = pct0.format(c.pscm);
     $("o-efet").textContent = pct.format(c.efet);
-    $("o-peso").textContent = pct.format(c.peso);
     $("o-novo").textContent = money(c.novo);
     $("o-reaj").textContent = moneyS(c.reaj);
     $("o-reajp").textContent = pctS(c.reajP);
-    $("o-scmbruto").textContent = money(c.scmBruto);
+    $("o-scm2").textContent = money(c.scm);
+    $("o-cbsibs").textContent = money(c.trib);
     $("o-imune2").textContent = money(c.imune);
     $("o-cbs").textContent = money(c.cbs);
     $("o-ibs").textContent = money(c.ibs);
@@ -566,7 +559,7 @@
       doc.autoTable({
         startY: y1 + hh + 5,
         margin: { left: M, right: M, bottom: 17 },
-        head: [["Preço atual", "Novo preço", "Reajuste R$", "Reajuste %", "Item imune", "Item SCM", "CBS (alíq. efetiva)", "IBS", "Crédito CBS", "Total a recolher", "Líquido empresa"]],
+        head: [["Preço atual", "Novo preço", "Reajuste R$", "Reajuste %", "Item imune (fixo)", "Item SCM (fixo)", "CBS (alíq. efetiva)", "IBS", "Crédito CBS", "Total a recolher", "Líquido empresa"]],
         body: body,
         theme: "grid",
         styles: { font: "helvetica", fontSize: 8, textColor: TXT, lineColor: BORDER, lineWidth: 0.2, cellPadding: { top: 0.9, bottom: 0.9, left: 1.8, right: 1.8 }, halign: "right" },
@@ -588,7 +581,7 @@
         doc.addImage(BRAND.wm.src, "PNG", (W - wmW) / 2, (H - wmH) / 2, wmW, wmH);
         doc.setDrawColor.apply(doc, BORDER); doc.setLineWidth(0.3); doc.line(M, H - 15, W - M, H - 15);
         doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUT);
-        doc.text("Premissas: sem PIS/Cofins em 2027. Novo preço mantém o valor atual da empresa; CBS pela alíquota efetiva (alíquota × (1 - % de crédito)) e IBS por dentro sobre a parte SCM. Não inclui ICMS. Não vale para o Simples.", M, H - 10.5);
+        doc.text("Premissas: sem PIS/Cofins em 2027. Item imune e item SCM fixos; CBS pela alíquota efetiva (alíquota × (1 - % de crédito)) e IBS entram por cima do item SCM. Não inclui ICMS. Não vale para o Simples.", M, H - 10.5);
         doc.text("Simulação de apoio. Confirme o enquadramento com sua contabilidade." + site, M, H - 6.5);
         doc.text("Página " + i + " de " + n, W - M, H - 6.5, { align: "right" });
       }
